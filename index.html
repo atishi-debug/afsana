@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afsana — a story worth staying for</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Karla:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F3E9DA;
+    --cream-dark: #E9DCC6;
+    --amber: #C97C3D;
+    --amber-deep: #A8622C;
+    --rose: #E2896B;
+    --espresso: #2B1D14;
+    --espresso-soft: #4A3728;
+    --dusk: #445066;
+    --paper-line: rgba(43, 29, 20, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--espresso);
+    font-family: 'Karla', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* subtle paper texture via layered gradient */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(201,124,61,0.05) 0%, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(226,137,107,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .display { font-family: 'Fraunces', serif; }
+  .mono { font-family: 'Space Mono', monospace; }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem clamp(1.5rem, 5vw, 4rem);
+    background: rgba(243, 233, 218, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--paper-line);
+  }
+
+  nav .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: 0.02em;
+  }
+
+  nav .links {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.2rem);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  nav .links a {
+    position: relative;
+    padding-bottom: 3px;
+  }
+
+  nav .links a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 1.5px;
+    width: 0;
+    background: var(--amber);
+    transition: width 0.3s ease;
+  }
+
+  nav .links a:hover::after { width: 100%; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem clamp(1.5rem, 5vw, 4rem);
+    overflow: hidden;
+  }
+
+  .hero .light-drift {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 700px;
+    max-height: 700px;
+    background: radial-gradient(circle, rgba(201,124,61,0.20) 0%, rgba(226,137,107,0.10) 40%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(10px);
+    animation: driftLight 18s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+
+  @keyframes driftLight {
+    0%   { transform: translate(0,0) scale(1); }
+    100% { transform: translate(-6%, 8%) scale(1.08); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero .light-drift { animation: none; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+  }
+
+  .hero .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+    border: 1px solid var(--amber-deep);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(3.2rem, 9vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.6rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--amber-deep);
+  }
+
+  .hero p.thesis {
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    max-width: 560px;
+    color: var(--espresso-soft);
+    margin-bottom: 2.4rem;
+  }
+
+  .hero .cta-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 1.7rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .btn-primary {
+    background: var(--espresso);
+    color: var(--cream);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(43,29,20,0.25);
+  }
+
+  .btn-ghost {
+    border: 1.5px solid var(--espresso);
+    color: var(--espresso);
+  }
+
+  .btn-ghost:hover {
+    background: var(--espresso);
+    color: var(--cream);
+  }
+
+  /* ===== MOOD TAGS ===== */
+  .moods {
+    padding: 0 clamp(1.5rem, 5vw, 4rem) 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .mood-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    background: var(--cream-dark);
+    border: 1px solid var(--paper-line);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    transform: rotate(var(--r, 0deg));
+  }
+
+  .mood-tag:nth-child(1) { --r: -2deg; }
+  .mood-tag:nth-child(2) { --r: 1.5deg; }
+  .mood-tag:nth-child(3) { --r: -1deg; }
+  .mood-tag:nth-child(4) { --r: 2deg; }
+  .mood-tag:nth-child(5) { --r: -1.5deg; }
+
+  /* ===== SECTION LABELS ===== */
+  .section {
+    padding: 5rem clamp(1.5rem, 5vw, 4rem);
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .section-label::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--amber-deep);
+  }
+
+  .section h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 1rem;
+    max-width: 640px;
+  }
+
+  .section > p.lede {
+    max-width: 560px;
+    color: var(--espresso-soft);
+    font-size: 1.05rem;
+    margin-bottom: 3rem;
+  }
+
+  /* ===== JOURNAL ENTRIES ===== */
+  .entries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .entry-card {
+    background: var(--cream-dark);
+    border: 1px solid var(--paper-line);
+    border-radius: 4px;
+    padding: 1.8rem;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .entry-card:nth-child(odd) { transform: rotate(-0.6deg); }
+  .entry-card:nth-child(even) { transform: rotate(0.5deg); }
+
+  .entry-card:hover {
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: 0 14px 30px rgba(43,29,20,0.14);
+  }
+
+  .postmark {
+    position: absolute;
+    top: -14px;
+    right: 18px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--amber-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    text-align: center;
+    color: var(--amber-deep);
+    line-height: 1.15;
+    transform: rotate(8deg);
+  }
+
+  .entry-card .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--dusk);
+    margin-bottom: 0.6rem;
+  }
+
+  .entry-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.4rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .entry-card p {
+    font-size: 0.95rem;
+    color: var(--espresso-soft);
+    margin-bottom: 1.2rem;
+  }
+
+  .read-more {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--amber-deep);
+    border-bottom: 1px solid var(--amber-deep);
+    padding-bottom: 2px;
+  }
+
+  /* ===== ABOUT STRIP ===== */
+  .about-strip {
+    background: var(--espresso);
+    color: var(--cream);
+    padding: 5rem clamp(1.5rem, 5vw, 4rem);
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-strip .section-label { color: var(--rose); }
+  .about-strip .section-label::before { background: var(--rose); }
+
+  .about-strip blockquote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    max-width: 760px;
+    line-height: 1.45;
+  }
+
+  .about-strip .signoff {
+    margin-top: 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--rose);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 4rem clamp(1.5rem, 5vw, 4rem) 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer .brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  footer .social {
+    display: flex;
+    gap: 1.6rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+  }
+
+  footer .social a {
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+
+  footer .social a:hover {
+    border-color: var(--amber-deep);
+    color: var(--amber-deep);
+  }
+
+  footer .meta {
+    width: 100%;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--paper-line);
+    font-size: 0.8rem;
+    color: var(--espresso-soft);
+  }
+
+  @media (max-width: 640px) {
+    nav .links { gap: 0.9rem; font-size: 0.82rem; }
+    .hero { min-height: 80vh; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Afsana</div>
+  <div class="links">
+    <a href="#entries">Journal</a>
+    <a href="#about">About</a>
+    <a href="#footer">Say hi</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="light-drift"></div>
+  <div class="hero-content">
+    <span class="stamp">✦ afsana, se — a story, told through</span>
+    <h1>Bookish today.<br><em>Dancing</em> tomorrow.</h1>
+    <p class="thesis">A little corner of the internet where nobody's judged and nobody's left out — chai, random walk-stories, Punjabi beats, and the ordinary moments worth keeping. Come sit for a while.</p>
+    <div class="cta-row">
+      <a href="#entries" class="btn btn-primary">Read the journal</a>
+      <a href="#about" class="btn btn-ghost">Who's Afsana?</a>
+    </div>
+  </div>
+</section>
+
+<div class="moods">
+  <span class="mood-tag">📖 mid-chapter</span>
+  <span class="mood-tag">💃 punjabi beats on</span>
+  <span class="mood-tag">☕ chai's ready</span>
+  <span class="mood-tag">🚶 halka phera</span>
+  <span class="mood-tag">🌇 golden hour</span>
+</div>
+
+<section class="section" id="entries">
+  <div class="section-label">the journal</div>
+  <h2>Little stories, kept honestly.</h2>
+  <p class="lede">No fixed theme, no performance — just the walks, the chai, the 11pm thoughts, written the way they actually happened.</p>
+
+  <div class="entries">
+    <article class="entry-card">
+      <div class="postmark">POSTED<br>FROM<br>HOME</div>
+      <div class="eyebrow">01 — first entry</div>
+      <h3>Why I started this</h3>
+      <p>The page that came before this one went quiet after a week. This time, it's less about the grid and more about actually saying something.</p>
+      <a href="#" class="read-more">Read the full entry →</a>
+    </article>
+
+    <article class="entry-card">
+      <div class="postmark">POSTED<br>ON A<br>WALK</div>
+      <div class="eyebrow">02 — soon</div>
+      <h3>Chai for whoever's around</h3>
+      <p>A small story about the evening the neighbours' kids showed up uninvited and stayed for two hours.</p>
+      <a href="#" class="read-more">Coming soon →</a>
+    </article>
+
+    <article class="entry-card">
+      <div class="postmark">POSTED<br>AT<br>DUSK</div>
+      <div class="eyebrow">03 — soon</div>
+      <h3>The Punjabi song that started it all</h3>
+      <p>On music, dancing alone in your room, and why that's not silly at all.</p>
+      <a href="#" class="read-more">Coming soon →</a>
+    </article>
+  </div>
+</section>
+
+<section class="about-strip" id="about">
+  <div class="section-label">the person behind it</div>
+  <blockquote>"A girl who could be reading a book one day, dancing to Punjabi beats the next, making chai for everyone, telling random stories in the middle of a walk — and somehow making strangers feel like old friends."</blockquote>
+  <div class="signoff">— that's the whole idea, really.</div>
+</section>
+
+<footer id="footer">
+  <div class="brand">Afsana</div>
+  <div class="social">
+    <a href="https://instagram.com/afsana.se_" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://pinterest.com/khatriatishi" target="_blank" rel="noopener">Pinterest ↗</a>
+  </div>
+  <div class="meta">© 2026 Afsana. A little home on the internet.</div>
+</footer>
+
+</body>
+</html>
